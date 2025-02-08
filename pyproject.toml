@@ -1,0 +1,22 @@
+[project]
+name = "font-instantiator"
+version = "0.1.0"
+description = "To create static font files from a variable font file"
+readme = "README.md"
+authors = [{ name = "Tejesh Kaliki", email = "tejesh.kaliki@gmail.com" }]
+requires-python = ">=3.12"
+dependencies = [
+    "click>=8.1.8",
+    "fonttools>=4.56.0",
+    "rich>=13.9.4",
+    "typer>=0.15.1",
+]
+
+[tool.uv]
+package = true
+
+[project.scripts]
+font-instantiator = "font_instantiator.cli:app"
+
+[project.optional-dependencies]
+dev = ["pytest == 8.3.3", "pre-commit == 4.0.1"]
