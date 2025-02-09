@@ -9,9 +9,11 @@ import typer
 
 app = typer.Typer()
 
+
 class FontStyle(StrEnum):
     REGULAR = "regular"
     ITALIC = "italic"
+
 
 class FontWeight(IntEnum):
     THIN = 100
@@ -32,10 +34,12 @@ class FontWeight(IntEnum):
 
         raise ValueError("Invalid weight:", weight)
 
+
 def get_output_file_name(input_file: Path, weight: int) -> str:
     font_name = input_file.name.rstrip(".ttf")
     weight_name = FontWeight.from_weight(weight).name.lower().replace("_", "-")
     return f"{font_name}-{weight_name}.ttf"
+
 
 def instantiate_fonts(
     input_file: Path,
